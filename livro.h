@@ -9,9 +9,9 @@ struct livro{//Declaração do struct.
      char autor[100];
      int ano;
      char categoria[50];
+}livro;
 
-     }livro;
-
-void dadosLivro(struct livro l1);//Declaração da função.
+void dadosLivro(struct livro *l1);//Declaração da função: ler dados de um livro.
+void mostrarLivro(struct livro l1);//Declaração da função: mostrar um livro.
 
 #endif

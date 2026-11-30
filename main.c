@@ -7,19 +7,26 @@
 #include "livro.h"//Aqui está obtendo tanto o livro.c, quanto o livro.h para poder fazer a execução do programa.
 #include "vetor.h"//Aqui está obtendo tanto o vetor.c, quanto o vetor.h para poder fazer a execução do programa.
 #include "arquivo.h"//Aqui está obtendo tanto o arquivo.c, quanto o arquivo.h para poder fazer a execução do programa.
+#include "utils.h"//Aqui está obtendo as funções de apoio de utils.h.
 
 int main(){
 
-   struct livro vetor[10];//Aqui está declarando o vetor com o tamanho 10.
+   struct livro *vetor = NULL;//Aqui está declarando o ponteiro para o vetor dinâmico.
+   int quantidade = 0;//Quantidade atual de livros cadastrados.
+   int capacidade = 10;//Capacidade inicial alocada no vetor.
 
-   alocarVetor(vetor);//Aqui está chamando a função "alocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria alocar o vetor com o uso do malloc.
+   alocarVetor(&vetor);//Aqui está chamando a função "alocarVetor" com o parâmetro &vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria alocar o vetor com o uso do malloc.
+   if(vetor == NULL){
+       printf("\nErro ao alocar memoria inicial.");
+       return 1;
+   }
 
-   free(vetor);//Aqui está sendo liberado com o uso do free o que foi usado pela alocação do vetor. Um novo espaço de memória que foi reservado e alocado um novo endereço de memória no vetor com o uso do malloc.
-
-   realocarVetor(vetor);//Aqui está chamando a função "realocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria realocar o vetor: adicioar mais um espaço de memória e aloca mais endereço de memória no vetor com o uso do realloc, que serve tanto para aumentar, quanto para diminuir o espaço de memória de um inteiro. 
+   LerArquivoSalvo(&vetor, &quantidade, &capacidade);//Carrega dados salvos ao iniciar o programa.
 
    int opcao = 0;//Declarando a variável opção do tipo(int).
 
+   //Instanciando o menu.
+   while(opcao != 9){//O uso do while para o menu continuar executando até chegar na opção 9: Sair.
       //Iniciando o menu.
       printf("\n--------Menu-------");
       printf("\n1:Cadastrar livro.");
@@ -31,58 +38,74 @@ int main(){
       printf("\n7:Carregar dados de arquivo ao iniciar.");
       printf("\n8:Gerar relatorios.");
       printf("\n9:Sair.");
-      scanf("%d", &opcao);//Leitura do menu.
-   
-      //Instanciando o menu.
-      while(opcao != 9){///O uso do while para o menu continuar executando até chegar na opção 9: Sair.
+      printf("\nEscolha uma opcao: ");
+      if(scanf("%d", &opcao) != 1){//Leitura do menu.
+          limparTeclado();
+          opcao = 0;
+          continue;
+      }
+      limparTeclado();
+
       switch(opcao){
          case 1:
-         cadastrarLivro(vetor);//Função cadastrar livro do vetor.
+         cadastrarLivro(&vetor, &quantidade, &capacidade);//Função cadastrar livro do vetor.
+         pausarTela();
          break;
-         
+
          case 2:
-         listarLivros(vetor);//Função listar livros do vetor.
+         listarLivros(vetor, quantidade);//Função listar livros do vetor.
+         pausarTela();
          break;
-      
+
          case 3:
-         buscarLivros(vetor);//Função buscar livros do vetor.
+         buscarLivros(vetor, quantidade);//Função buscar livros do vetor.
+         pausarTela();
          break;
 
          case 4:
-         removerLivroID(vetor);//Função remover livros do vetor.
+         removerLivroID(vetor, &quantidade);//Função remover livros do vetor.
+         pausarTela();
          break;
-     
+
          case 5:
-         salvarDadosTxt(vetor);//Função salvar dados dos livros do vetor em arquivo.txt.
+         salvarDadosTxt(vetor, quantidade);//Função salvar dados dos livros do vetor em arquivo.txt.
+         pausarTela();
          break;
 
          case 6:
-         salvarDadosDat(vetor);//Função salvar dados dos livros do vetor em arquivo binário.
+         salvarDadosDat(vetor, quantidade);//Função salvar dados dos livros do vetor em arquivo binário.
+         pausarTela();
          break;
 
          case 7:
-         LerArquivoSalvo(vetor);//Função ler o os dados do arquivo salvo.
+         LerArquivoSalvo(&vetor, &quantidade, &capacidade);//Função ler os dados do arquivo salvo.
+         pausarTela();
          break;
 
          case 8:
-         gerarRelatorios(vetor);//Função gerar relatórios do vetor.
+         gerarRelatorios(vetor, quantidade);//Função gerar relatórios do vetor.
+         pausarTela();
          break;
 
-         case 9:
-         Printf("\nDeseja salvar as alteracoes antes de encerrar o sistema e liberar a memoria utilizada.");
+         case 9: {
+         char resposta = 'n';
+         printf("\nDeseja salvar as alteracoes antes de encerrar o sistema e liberar a memoria utilizada? (s/n): ");
+         scanf(" %c", &resposta);
+         limparTeclado();
+         if(tolower((unsigned char)resposta) == 's'){
+             salvarDadosTxt(vetor, quantidade);
+             salvarDadosDat(vetor, quantidade);
+         }
          break;
-        }
-        opcao++;
-      }     
-   return 1;//Encerramento do programa.
+         }
+
+         default:
+         printf("\nOpcao invalida.");
+         pausarTela();
+         break;
+      }
    }
-   //Obs: 6. Entregáveis
 
-   //Código-fonte completo, organizado em pastas (ex.: src/, include/).
-
-   //Makefile (obrigatório).
-
-   //Arquivo de texto explicando como compilar e executar.
-
-   //Arquivo de teste (obrigatório): um arquivo livros.txt contendo pelo menos 5 livros.
-
+   free(vetor);//Aqui está sendo liberado com o uso do free o que foi usado pela alocação do vetor.
+   return 0;//Encerramento do programa.
+}
