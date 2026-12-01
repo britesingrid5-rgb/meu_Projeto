@@ -76,55 +76,57 @@ void cadastrarLivro(struct livro **vetor, int *quantidade, int *capacidade){//Aq
     (*quantidade)++;//Aqui é para aumentar a quantidade de livros do vetor entre parêntes para aumentar a quantidade e não o endereço de memória.
 }
 
-void listarLivros(struct livro vetor[], int quantidade){//Instanciando a função.
-    if(quantidade <= 0){//Aqui está verificando se a quantidade (quantidade de livros já existentes) é menor ou igual a 0.
-        printf("\nNenhum livro cadastrado.");//Se for, imprima: Nenhum livro cadastrado.
-        return;//Encerra o programa.
-    }
+static void ordenarLista(struct livro lista[], int quantidade, int tipoOrdem){//Aqui é a função auxiliar ordenar lista. Que recebe como parâmetro struct livro lista, a quantidade livros e o tipo ordem que será listado.
+    for(int i = 0; i < quantidade - 1; i++){//Aqui está percorrendo a quatidade livros do vetor.
+        int foraDeOrdem = (tipoOrdem == 1 && strcmp(lista[i].titulo, lista[i + 1].titulo) > 0) ||//Aqui a variável for de ordem está recebendo se o tipo ordem é igual a 1 e a lista.titulo que recebe "0 + 1" e for maior que 0 para começar do 1
+                          (tipoOrdem == 2 && lista[i].ano > lista[i + 1].ano);//Ou se o tipo ordem for 2 que é a lista.ano "i + 1" que também começa por 1.
 
-    int tipoOrdem = 0;
-    printf("\nEscolha como listar: 1 - Por titulo | 2 - Por ano de publicacao | 0 - Sem ordenar: ");//Aqui está pedindo para listar por título ou por ano de publicação ou sem ordenar.
-    scanf("%d", &tipoOrdem);//Aqui é a leitura da variável que foi escolhido pelo usuário. Qual das opções será listado.
-    limparTeclado();//Aqui é a função limpar teclado para não ocorre erro ao apertar enter, pois a função limpa qualquer caracter, inclusive o "enter".
+        if(foraDeOrdem){//Aqui está verificando se a variável fora de ordem que foi mencionado acima.
+            struct livro aux = lista[i];//Aqui no struct livro auxiliar recebe a lista i, o primeiro índice.
+            lista[i] = lista[i + 1];//Aqui na lista[i] do vetor recebe a lista "i + 1", ou seja, começa do 1.
+            lista[i + 1] = aux;//Aqui na lista "i + 1", que é igual a 1, guarda na função auxiliar.
 
-    struct livro *listaTemp = malloc((size_t)quantidade * sizeof(struct livro));
-    if(listaTemp == NULL){//Aqui está verificando se ao listar o vetor que foi alocando com o uso do malloc é nulo.
-        printf("\nErro de memoria ao listar os livros.");
-        return;//Se sim, encerra o programa.
-    }
-
-    for(int i = 0; i < quantidade; i++){
-        listaTemp[i] = vetor[i];//Aqui o listar temporário do vetor[i] vai receber todos os dados que está no vetor[i].
-    }
-
-    if(tipoOrdem == 1){//Aqui verifica se o usuário escolheu por título, ou seja, o número 1.
-        for(int i = 0; i < quantidade - 1; i++){
-            for(int j = 0; j < quantidade - 1 - i; j++){
-                if(strcmp(listaTemp[j].titulo, listaTemp[j + 1].titulo) > 0){
-                    struct livro aux = listaTemp[j];
-                    listaTemp[j] = listaTemp[j + 1];
-                    listaTemp[j + 1] = aux;
-                }
-            }
-        }
-    } else if(tipoOrdem == 2){//Aqui está verificando se o usuário escolheu por ano de publicação, ou seja, o número 2.
-        for(int i = 0; i < quantidade - 1; i++){
-            for(int j = 0; j < quantidade - 1 - i; j++){
-                if(listaTemp[j].ano > listaTemp[j + 1].ano){
-                    struct livro aux = listaTemp[j];
-                    listaTemp[j] = listaTemp[j + 1];
-                    listaTemp[j + 1] = aux;
-                }
+            if(i > 0){//Aqui está verificando se i é maior que 0. Ou seja, 1
+                i -= 2;//Se o if for verdadeiro, então 2 - 1 é igual a 1.
             }
         }
     }
+}
 
-    for(int i = 0; i < quantidade; i++){
-        printf("\nLivro %d: ID %d | %s | %s | %d | %s",
-               i + 1, listaTemp[i].id, listaTemp[i].titulo, listaTemp[i].autor, listaTemp[i].ano, listaTemp[i].categoria);
-    }// i + 1 porque começa do id = 1.
+void listarLivros(struct livro vetor[], int quantidade){
+    if(quantidade <= 0){//Aqui está verificando se a quantidade de livros do vetor é menor ou igual a 0, ou seja, se há existência de livros cadastrados.
+        printf("\nNenhum livro cadastrado.");
+        return;//Se o if for verdadeiro, encerra o programa.
+    }
 
-    free(listaTemp);//Aqui libera o espaço de memória que foi alocado no lista temporário pelo uso do malloc.
+    int tipoOrdem = 0;//Aqui é a declaração da varável tipo ordem que será usada pelo usuário.
+    printf("\nEscolha como listar: 1 - Por titulo | 2 - Por ano de publicacao: ");//Aqui pede para o usuário informar o número da ordem: Por título ou por ano de publicação.
+    scanf("%d", &tipoOrdem);//Aqui é a leitura.
+    limparTeclado();//Aqui é a função limpar teclado para não dar erro ao apertar enter.
+
+    struct livro *listaTemp = malloc((size_t)quantidade * sizeof(struct livro));//Aqui na lista temporária é uma lista de tamanho do vetor atualizando todos os livros do vetor nessa lista de vetor temporária com o uso do malloc.
+    if(listaTemp == NULL){//Aqui está verificando se a lista temporária(lista do vetor) é nulo.
+        printf("\nErro de memoria ao listar os livros.");//Se o if for verdadeiro, imprime: Erro de memória ao listar os livros.
+        return;//Se o if for verdadeiro, encerra o programa.
+    }
+
+    memcpy(listaTemp, vetor, (size_t)quantidade * sizeof(struct livro));//Aqui no "memcpy" é a função de copiar todos os elementos do vetor na lista temporária do vetor.
+
+    if(tipoOrdem == 1 || tipoOrdem == 2){//Aqui está verificando se o número(tipoOrdem) é igual a 1 ou 2.
+        ordenarLista(listaTemp, quantidade, tipoOrdem);//Aqui está chamando a função auxiliar "ordenarLista", pois nesta lista temporária vai ficar listado os livros pelo tipo da ordem que escolheu e a quantidade de livros do vetor.
+    }
+
+    for(int i = 0; i < quantidade; i++){//Aqui está percorrendo a quantidade atualizada do vetor.
+        printf("\nLivro %d: ID %d | %s | %s | %d | %s",//Aqui está listando todos os dados dos livros do vetor.
+               i + 1,//Aqui no "i + 1" começa do 1, pois o id está começagitndo do 1.
+               listaTemp[i].id,
+               listaTemp[i].titulo,
+               listaTemp[i].autor,
+               listaTemp[i].ano,
+               listaTemp[i].categoria);
+    }
+
+    free(listaTemp);//Aqui está liberando o espaço de memória da lista temporária que foi usado pelo malloc.
 }
 
 void buscarLivros(struct livro vetor[], int quantidade){
