@@ -3,7 +3,9 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-void limparTeclado(void);//Declaração da função: limpar teclado.
-void pausarTela(void);//Declaração da função: pausar tela.
+void limparTeclado(void);//Declaração da função: limpar teclado. O voi como parâmetro, pois não precisa de nenhuma variável para a execução da função.
+void pausarTela(void);//Declaração da função: pausar tela. O voi como parâmetro, pois não presica de nenhuma variável para a execução da função.
 
+//Obs: A função limparTeclado serve para limpar o buffer, ou seja, os caracteres que sobraram da entrada(leitura). "scanf". Ou seja, os códigos que não será mais preciso usar naquele momento.
+//Obs: A função pausarTela serve para que o programa deixe o usuário ler a execução do programa e só deve continuar somente depois que o usuário presionar "Enter".
 #endif

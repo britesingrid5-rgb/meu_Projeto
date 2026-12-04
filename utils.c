@@ -11,5 +11,5 @@ void limparTeclado(void){
 
 void pausarTela(void){//Espera o usuário apertar Enter antes de voltar ao menu.
     printf("\nPressione Enter para continuar...");
-    getchar();
+    getchar();//Aqui na função "getchar" está lendo cada caracter do stdin.
 }

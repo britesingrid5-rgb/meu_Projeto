@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#include <stdlib.h>
+#include <stdlib.h>//Aqui é a função onde fica o "malloc", o "realloc", o "free", etc.
 #include "livro.h"//Aqui está obtendo tanto o livro.c, quanto o livro.h para poder fazer a execução do programa.
 #include "vetor.h"//Aqui está obtendo tanto o vetor.c, quanto o vetor.h para poder fazer a execução do programa.
 #include "arquivo.h"//Aqui está obtendo tanto o arquivo.c, quanto o arquivo.h para poder fazer a execução do programa.
@@ -11,22 +11,22 @@
 
 int main(){
 
-   struct livro *vetor = NULL;//Aqui está declarando o ponteiro para o vetor dinâmico.
+   struct livro *vetor = NULL;//Aqui está declarando o ponteiro para o vetor dinâmico. O NULL inicializa o ponteiro.
    int quantidade = 0;//Quantidade atual de livros cadastrados.
    int capacidade = 10;//Capacidade inicial alocada no vetor.
 
    alocarVetor(&vetor);//Aqui está chamando a função "alocarVetor" com o parâmetro &vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria alocar o vetor com o uso do malloc.
-   if(vetor == NULL){
+   if(vetor == NULL){//Aqui está verificando se deu erro ao alocar o vetor inicial.
        printf("\nErro ao alocar memoria inicial.");
-       return 1;
+       return 1;//Se o if for verdadeido, encerra o programa.
    }
 
-   LerArquivoSalvo(&vetor, &quantidade, &capacidade);//Carrega dados salvos ao iniciar o programa.
+   LerArquivoSalvoTxt(&vetor, &quantidade, &capacidade);//Carrega dados salvos ao iniciar o programa.
 
    int opcao = 0;//Declarando a variável opção do tipo(int).
 
    //Instanciando o menu.
-   while(opcao != 9){//O uso do while para o menu continuar executando até chegar na opção 9: Sair.
+   //O uso do while para o menu continuar executando até chegar na opção 9: Sair.
       //Iniciando o menu.
       printf("\n--------Menu-------");
       printf("\n1:Cadastrar livro.");
@@ -41,11 +41,11 @@ int main(){
       printf("\nEscolha uma opcao: ");
       if(scanf("%d", &opcao) != 1){//Leitura do menu.
           limparTeclado();
-          opcao = 0;
-          continue;
+          opcao = 0;//Aqui está amntendo a opcao inicializada com 0.
       }
       limparTeclado();
 
+      while(opcao != 9){
       switch(opcao){
          case 1:
          cadastrarLivro(&vetor, &quantidade, &capacidade);//Função cadastrar livro do vetor.
@@ -78,7 +78,7 @@ int main(){
          break;
 
          case 7:
-         LerArquivoSalvo(&vetor, &quantidade, &capacidade);//Função ler os dados do arquivo salvo.
+         LerArquivoSalvoTxt(&vetor, &quantidade, &capacidade);//Função ler os dados do arquivo salvo.
          pausarTela();
          break;
 
@@ -104,6 +104,7 @@ int main(){
          pausarTela();
          break;
       }
+      opcao++;
    }
 
    free(vetor);//Aqui está sendo liberado com o uso do free o que foi usado pela alocação do vetor.
