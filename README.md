@@ -15,10 +15,10 @@ Resumindo os comandos do segundo passo:
 `cd biblioteca_PC1`
 
 3: Ainda no terminal, digite `make`. Se o programa não compilar com `make`, digite:
-`gcc -Wall -Wextra -Iinclude src/*.c -o biblioteca`
+`gcc *.c -o programa`
 
 Para executar o programa após compilar:
-`./biblioteca`
+`./programa`
 
 Para limpar o executável compilado quando quiser:
 `make clean`
