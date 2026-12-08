@@ -7,7 +7,7 @@
 
 void dadosLivro(struct livro *l1){//Aqui está instanciando a função: dadosLivro.
     if(l1 == NULL){//Aqui está verificando se o livro l1 é nulo.
-        return 1;//Se for, encerra o programa.
+        return;//Se for, encerra o programa.
     }
 
     printf("\nInforme o titulo do livro l1: ");//Aqui pede para informar o título do livro l1.

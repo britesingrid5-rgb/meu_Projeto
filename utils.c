@@ -1,7 +1,7 @@
 //Aqui no utils.c fica a execucao das funcoes de apoio.
 
 #include "utils.h"//Aqui no utils.c está chamando o utils.h.
-#include <stdio.h>
+#include <stdio.h>//Aqui é nessa biblioteca "<stdio.h>" serve para poder chamar o "printf" para poder ser usado aqui no "utils.h".
 
 void limparTeclado(void){
     int ch;//Variável para ler os caracteres que sobraram no teclado.
