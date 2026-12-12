@@ -2,71 +2,80 @@
 
 #include "arquivo.h"//Aqui no arquivo.c está chamando o arquivo.h
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
+ 
 //Instanciando a função: salvarDadosTxt(Texto).
-void salvarDadosTxt(struct livro vetor[], int quantidade){
+void salvarDadosTxt(struct livro vetor[]){
 
     FILE *livros;//Declarando o arquivo livros.
 
     livros = fopen("livros.txt", "w");//Aqui está abrindo o arquivo livros com o uso do fopen.
 
-    if(livros == NULL){//Verificando se é possível editar o arquivo com o comando if.
-        printf("\nErro. Nao foi possivel editar o arquivo livros txt.");
-        return;//Se não foi possível, encerra a função.
-    }
+   if(livros == NULL){//Verificando se é possível editar o arquivo com o comando if.
+      printf("\nErro. Nao foi possivel editar o arquivo livros txt.");
+      return 1;//Se não foi possível, encarra o programa.
+   }
 
-    for(int i = 0; i < quantidade; i++){
-        fprintf(livros, "%d;%s;%s;%d;%s\n",//Aqui no fprintf é para salvar todos os dados cadastrados do vetor struct livro vetor para o arquivo txt.
-                vetor[i].id,
-                vetor[i].titulo,
-                vetor[i].autor,
-                vetor[i].ano,
-                vetor[i].categoria);//Salvando os dados do livro no arquivo txt com o uso do fprintf.
+    for(int i = 0; i < 25; i++){
+        if(scanf("%d", &vetor[i].id)){//Leitura dos dados dos livros vetor.
+           fprintf(livros, "%d", vetor[i].id);//Salvando os dados do livro no arquivo txt com o uso do fprintf.
+        }
+
+        if(fgets(vetor[i].titulo, sizeof(vetor[i].titulo), stdin)){
+           fprintf(livros, "%s", vetor[i].titulo); 
+        }
+
+        if(fgets(vetor[i].autor, sizeof(vetor[i].autor), stdin)){
+           fprintf(livros, "%s", vetor[i].autor); 
+        }
+
+        if(scanf("%d", &vetor[i].ano)){
+           fprintf(livros, "%d", vetor[i].ano); 
+        }
+
+        if(fgets(vetor[i].categoria, sizeof(vetor[i].categoria), stdin)){//Término da leitura.
+           fprintf(livros, "%s", vetor[i].categoria);//Término do fprintf. 
+        }
     }
 
     fclose(livros);//Fechando o arquivo livros.
 }
 
 //Instanciando a função: salvarDadosDat(binário).
-void salvarDadosDat(struct livro vetor[], int quantidade){
+void salvarDadosDat(struct livro vetor[]){
 
     FILE *livros;//Declarando o arquivo livros.
 
     livros = fopen("livros.dat", "wb");//Aqui está abrindo o arquivo livros com o uso do fopen.
 
-    if(livros == NULL){//Verificando se é possível editar o arquivo com o comando if.
-        printf("\nErro. Nao foi possivel editar o arquivo livros dat(binario).");
-        return;//Se não foi possível, encerra a função.
-    }
+   if(livros == NULL){//Verificando se é possível editar o arquivo com o comando if.
+      printf("\nErro. Nao foi possivel editar o arquivo livros dat(binario).");
+      return 1;//Se não foi possível, encarra o programa.
+   }
 
-    if(quantidade > 0){//Aqui verifica se a quantidade de livros é maior que 0, ou seja, se há pelo menos 1 livro no vetor.
-        fwrite(vetor, sizeof(struct livro), (size_t)quantidade, livros);//Aqui está salvando tudo de uma só vez no arquivo binário. livros porque é nesse arquivo que irá salvar.
-    }
+   //Terminar o código.
 
-    fclose(livros);//Fechando o arquivo.
+   fclose(livros);//Fechando o arquivo.
 }
 
 //Instanciando a função: lerArquivoSalvo(Txt).
-void LerArquivoSalvoTxt(struct livro **vetor, int *quantidade, int *capacidade){
-    if(vetor == NULL || quantidade == NULL || capacidade == NULL || *vetor == NULL || *quantidade <= 0){//Aqui está verificando se o vetor, ou se a quantidade, ou se a capacidade do tamanho do vetor ou se o ponteiro do vetor é nulo.
-        return;//Se o if for verdadeiro, encerra o programa.
-    }
+void LerArquivoSalvo(struct livro vetor[]){
 
-    FILE *livros = fopen("livros.txt", "r");//Aqui está abrindo o arquivo txt para ler.
-    if(livros == NULL){//Aqui está verificando se o arquivo livros é nulo.
-        return;//Se o if for verdadeiro, encerra o programa.
-    }
+   FILE *livros;//Declarando o arquivo livros.
 
-    for(int i = 0; i < *quantidade; i++){
-        fscanf(livros, "%d %99s %99s %d %49s",//Aqui é para o programa ler os dados que estão salvos dentro do arquivo.
-               &(*vetor)[i].id,//O & para encontrar o dado salvo no arquivo.
-               (*vetor)[i].titulo,
-               (*vetor)[i].autor,
-               &(*vetor)[i].ano,
-               (*vetor)[i].categoria);
-    }
+    livros = fopen("livros.txt", "r");//Aqui está abrindo o arquivo livros com o uso do fopen.
 
-    fclose(livros);//Aqui está fechando o arquivo.
+   if(livros == NULL){//Verificando se é possível ler o arquivo com o comando if.
+      printf("\nErro. Nao foi possivel ler o arquivo livros txt.");
+      return 1;//Se não foi possível, encerra o programa.
+   }
+
+   for(int i = 0; i < 25; i++){
+       fscanf(livros, "%d", vetor[i].id);//Lendo o arquivo salvo em txt com o uso do fscanf.
+       fscanf(livros, "%99s", vetor[i].titulo);
+       fscanf(livros, "%99s", vetor[i].autor);
+       fscanf(livros, "%d", vetor[i].ano);
+       fscanf(livros, "%49s", vetor[i].categoria);//Término da leitura.
+   }
+
+    fclose(livros);//Fechando o arquivo.
 }

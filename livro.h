@@ -3,15 +3,15 @@
 #ifndef LIVRO_H
 #define LIVRO_H
 
-struct livro{//Declaração do struct para poder armazenar várias informações em um mesmo objeto.
-     int id;//Aqui declara o campo/atributo(id) do tipo inteiro, pois o id especifica o determinado livro.
-     char titulo[100];//Aqui declara o campo/atributo(titulo) do tipo char, pois o titulo se refere à uma string de caracter.
-     char autor[100];//Aqui declara o campo/atributo(autor) do tipo char, pois o autor se refere à uma string de caracter.
-     int ano;//Aqui declara o campo/atributo(ano) do tipo inteiro, pois o ano se refere ao ano de publicação do livro.
-     char categoria[50];//Aqui declara o campo/atributo(categoria) do tipo char, pois a categoria se refere à uma string de caracter.
-}livro;//Aqui confirma o objeto livro.
+struct livro{//Declaração do struct para poder obter mais de um atributo/campo em um mesmo objeto.
+     int id;//id do tipo inteiro.
+     char titulo[100];//título do tipo char(string).
+     char autor[100];//autor do tipo char(string).
+     int ano;//ano do tipo inteiro.
+     char categoria[50];//categoria do tipo char(string).
 
-void dadosLivro(struct livro *l1);//Declaração da função: ler dados de um livro. O uso do ponteiro para poder modificar os dados do livro l1.
-void mostrarLivro(struct livro l1);//Declaração da função: mostrar um livro.//Aqui não se usa ponteiro, pois essa função serve apenas para mostrar os dados do livro l1.
+     }livro;
+
+void dadosLivro(struct livro l1);//Declaração da função.
 
 #endif
