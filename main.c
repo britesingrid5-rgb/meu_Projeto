@@ -12,11 +12,13 @@ int main(){
 
    struct livro vetor[10];//Aqui está declarando o vetor com o tamanho 10.
 
-   alocarVetor(vetor);//Aqui está chamando a função "alocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria alocar o vetor com o uso do malloc.
+   int tam, cap;
+
+   alocarVetor(vetor, &tam, &cap);//Aqui está chamando a função "alocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria alocar o vetor com o uso do malloc.
 
    free(vetor);//Aqui está sendo liberado com o uso do free o que foi usado pela alocação do vetor. Um novo espaço de memória que foi reservado e alocado um novo endereço de memória no vetor com o uso do malloc.
 
-   realocarVetor(vetor);//Aqui está chamando a função "realocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria realocar o vetor: adicioar mais um espaço de memória e aloca mais endereço de memória no vetor com o uso do realloc, que serve tanto para aumentar, quanto para diminuir o espaço de memória de um inteiro. 
+   realocarVetor(vetor, &tam, &cap);//Aqui está chamando a função "realocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria realocar o vetor: adicioar mais um espaço de memória e aloca mais endereço de memória no vetor com o uso do realloc, que serve tanto para aumentar, quanto para diminuir o espaço de memória de um inteiro. 
 
    int opcao = 0;//Declarando a variável opção do tipo(int).
 
@@ -37,7 +39,7 @@ int main(){
       while(opcao != 9){///O uso do while para o menu continuar executando até chegar na opção 9: Sair.
       switch(opcao){
          case 1:
-         cadastrarLivro(vetor);//Função cadastrar livro do vetor.
+         cadastrarLivro(vetor, &tam, &cap);//Função cadastrar livro do vetor.
          break;
          
          case 2:
@@ -49,11 +51,11 @@ int main(){
          break;
 
          case 4:
-         removerLivroID(vetor);//Função remover livros do vetor.
+         removerLivroID(vetor, &tam, &cap);//Função remover livros do vetor.
          break;
      
          case 5:
-         salvarDadosTxt(vetor);//Função salvar dados dos livros do vetor em arquivo.txt.
+         salvarDadosTxt(vetor, &tam, &cap);//Função salvar dados dos livros do vetor em arquivo.txt.
          break;
 
          case 6:
@@ -61,7 +63,7 @@ int main(){
          break;
 
          case 7:
-         LerArquivoSalvo(vetor);//Função ler o os dados do arquivo salvo.
+         LerArquivoSalvo(vetor, &tam, &cap);//Função ler o os dados do arquivo salvo.
          break;
 
          case 8:

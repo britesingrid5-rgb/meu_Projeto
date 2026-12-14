@@ -4,7 +4,11 @@
 #include <stdio.h>
  
 //Instanciando a função: salvarDadosTxt(Texto).
-void salvarDadosTxt(struct livro vetor[]){
+void salvarDadosTxt(struct livro vetor[], int *tam, int *cap){
+
+    if(vetor == NULL || tam == NULL || cap == NULL){
+      return;
+    }
 
     FILE *livros;//Declarando o arquivo livros.
 
@@ -12,7 +16,7 @@ void salvarDadosTxt(struct livro vetor[]){
 
    if(livros == NULL){//Verificando se é possível editar o arquivo com o comando if.
       printf("\nErro. Nao foi possivel editar o arquivo livros txt.");
-      return 1;//Se não foi possível, encarra o programa.
+      return;//Se não foi possível, encarra o programa.
    }
 
     for(int i = 0; i < 25; i++){
@@ -58,7 +62,11 @@ void salvarDadosDat(struct livro vetor[]){
 }
 
 //Instanciando a função: lerArquivoSalvo(Txt).
-void LerArquivoSalvo(struct livro vetor[]){
+void LerArquivoSalvo(struct livro vetor[], int *tam, int *cap){
+
+   if(vetor == NULL || tam == NULL || cap == NULL){
+      return;
+   }
 
    FILE *livros;//Declarando o arquivo livros.
 
@@ -69,12 +77,12 @@ void LerArquivoSalvo(struct livro vetor[]){
       return 1;//Se não foi possível, encerra o programa.
    }
 
-   for(int i = 0; i < 25; i++){
-       fscanf(livros, "%d", vetor[i].id);//Lendo o arquivo salvo em txt com o uso do fscanf.
-       fscanf(livros, "%99s", vetor[i].titulo);
-       fscanf(livros, "%99s", vetor[i].autor);
-       fscanf(livros, "%d", vetor[i].ano);
-       fscanf(livros, "%49s", vetor[i].categoria);//Término da leitura.
+   for(int i = 0; i < 12; i++){
+       fscanf(livros, "%d", &vetor[i].id);//Lendo o arquivo salvo em txt com o uso do fscanf.
+       fscanf(livros, "%99s", &vetor[i].titulo);
+       fscanf(livros, "%99s", &vetor[i].autor);
+       fscanf(livros, "%d", &vetor[i].ano);
+       fscanf(livros, "%49s", &vetor[i].categoria);//Término da leitura.
    }
 
     fclose(livros);//Fechando o arquivo.

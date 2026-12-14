@@ -5,24 +5,27 @@
 #include <stdio.h>
 
 //Instancindo a função dadosLivro.
-void dadosLivro(struct livro l1){//Aqui se declara struct livro l1, pois, se trata de um único livro.
+void dadosLivro(struct livro l1[]){//Aqui se declara struct livro l1, pois, se trata de um único livro.
 
-    for(int i = 0; i < 5; i++){
+    for(int i = 0; i < 1; i++){
        printf("\nInforme o titulo do livro l1: ");//Aqui está pedindo para o usuário informar o título do livro l1.
-       fgets(l1.titulo, sizeof(l1.titulo), stdin);//Aqui está lendo os dados armazenados do livro l1 pelo uso do struct.
+       fgets(l1[i].titulo, sizeof(l1[i].titulo), stdin);//Aqui está lendo os dados armazenados do livro l1 pelo uso do struct.
        
        printf("\nInforme o autor do livro l1: ");//Aqui está pedindo para o usuário informar o autor do livro l1.
-       fgets(l1.autor, sizeof(l1.autor), stdin);
+       fgets(l1[i].autor, sizeof(l1[i].autor), stdin);
       
        printf("\nInforme a categoria do livro l1: ");//Aqui está pedindo para o usuário informar a categoria do livro l1.
-       fgets(l1.categoria, sizeof(l1.categoria), stdin);
+       fgets(l1[i].categoria, sizeof(l1[i].categoria), stdin);
        
        printf("\nInforme o id do livro l1: ");//Aqui está pedindo para o usuário informar o id do livro l1.
-       scanf("%d", &l1.id);
+       scanf("%d", &l1[i].id);
        
        printf("\nInforme o ano do livro l1: ");//Aqui está pedindo para o usuário informar o ano do livro l1.
-       scanf("%d", &l1.ano);//Aqui termina a leitura dos dados.
+       scanf("%d", &l1[i].ano);//Aqui termina a leitura dos dados.
     }
+}
+
+void mostrarLivro(struct livro l1){
 
     printf("\nTitulo do livro: %s", l1.titulo);//Aqui está imprindo os dados do livro l1.
     printf("\nAutor do livro: %s", l1.autor);
