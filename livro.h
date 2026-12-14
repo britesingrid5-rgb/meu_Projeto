@@ -12,7 +12,7 @@ struct livro{//Declaração do struct para poder obter mais de um atributo/campo
 
      }livro;
 
-void dadosLivro(struct livro l1[]);//Declaração da função. O uso do ponteiro, pois, permite alterar os dados do livro l1.
-void mostrarLivro(struct livro l1);//Declaração da função. Não há uso de ponteiro, pois, se trata de uma função para mostrar os dados do livro.
+void dadosLivro(struct livro l1[]);//Declaração da função: dadosLivros. O uso do ponteiro, pois, permite alterar os dados do livro l1.
+void mostrarLivro(struct livro l1[]);//Declaração da função: mostrarLivro.
 
 #endif

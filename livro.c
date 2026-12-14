@@ -25,13 +25,21 @@ void dadosLivro(struct livro l1[]){//Aqui se declara struct livro l1, pois, se t
     }
 }
 
-void mostrarLivro(struct livro l1){
+void mostrarLivro(struct livro l1[]){//Função para mostrar dados do livro l1.
 
-    printf("\nTitulo do livro: %s", l1.titulo);//Aqui está imprindo os dados do livro l1.
-    printf("\nAutor do livro: %s", l1.autor);
-    printf("\nCategoria do livro: %s", l1.categoria);
-    printf("\nID do livro: %d", l1.id);
-    printf("\nAno de publicacao do livro: %d", l1.ano);//Aqui é a finalização dos dados do livro l1.
+   for(int i = 0; i < 1; i++){
+      
+       if(l1 == NULL){//Aqui está verificando se o ponteiro do livro l1 é nulo.
+          return;//Se o if for verdadeiro, encerra o programa.
+       }
+   } 
 
+   for(int i = 0; i < 1; i++){ 
+    printf("\nTitulo do livro: %s", l1[i].titulo);//Aqui está imprindo os dados do livro l1.
+    printf("\nAutor do livro: %s", l1[i].autor);
+    printf("\nCategoria do livro: %s", l1[i].categoria);
+    printf("\nID do livro: %d", l1[i].id);
+    printf("\nAno de publicacao do livro: %d", l1[i].ano);//Aqui é a finalização dos dados do livro l1.
+   }
 //Obs: O l1 é apenas um "apelido" desse livro. Um único livro nesse ficheiro. l1.campo.
 }
