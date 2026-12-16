@@ -17,7 +17,7 @@ void alocarVetor(struct livro **vetor, int *cap, int *tam){//Aqui é a função 
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
-    cap = 10; tam = 0;
+    *cap = 10; *tam = 0;
     //cap:Capacidade do vetor com tamanho 10.
     //tam: Tamanho(quantidade de livros) iniciando com 0 para não dar erro de compilação.
 }
@@ -28,31 +28,53 @@ void realocarVetor(struct livro **vetor, int *cap){//Aqui é a função de realo
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
-    *vetor = realloc(2 * sizeof(struct livro));//Aqui está adicionando um espaço de memória e alocando no ponteiro simples que está pontando para o vetor original com o uso do realloc. Está sendo usado o realloc porque o realloc aumenta e diminui o espaço de endereço de memória de um inteiro.
+    *vetor = realloc(2 * sizeof(struct livro) * sizeof(int));//Aqui está adicionando um espaço de memória e alocando no ponteiro simples que está pontando para o vetor original com o uso do realloc. Está sendo usado o realloc porque o realloc aumenta e diminui o espaço de endereço de memória de um inteiro.
 
-    if(*vetor == NULL){//Aqui está verificando se o realoc do ponteiro do vetor pelo uso do realloc falhou.
+    if(*vetor == NULL || *cap == NULL){//Aqui está verificando se o realoc do ponteiro do vetor pelo uso do realloc falhou.
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
+    cap = 20;//Aqui está atualizando o valor da capacidade do vetor.
+
 }
 
-void cadastrarLivro(struct livro vetor[], int *tam, int cap){//Aqui é a função de cadastrar dados do vetor livro.
+void cadastrarLivro(struct livro vetor[], int *tam, int *cap){//Aqui é a função de cadastrar dados do vetor livro.
 
     if(vetor == NULL || tam == NULL || cap == NULL){//Aqui está verificando se os ponteiros recebeidos pelos parâmetros são nulos.
        return;//Se o if for verdeiro, encerra o programa.
     }
 
-    tam = 20;
+    *tam = 0;
+
+    printf("\nInforme o tamanho(a quantidade de livros: ");
+    scanf("%d", &tam);//Aqui está lendo o tamanho atual do vetor.
+
+    for(int i = 0; i < tam; i++){//Aqui está cadastrando os livros do vetor normalmente.
+        printf("\nInforme o id do livro do vetor: ");
+        scanf("%d", &vetor[i].id);
+
+        printf("\nInforme o titulo do livro do vetor: ");
+        fgets(vetor[i].titulo, sizeof(vetor[i].titulo), stdin);
+
+        printf("\nInforme o autor do livros do vetor: ");
+        fgets(vetor[i].autor, sizeof(vetor[i].autor), stdin);
+
+        printf("\nInforme o ano do livro do vetor: ");
+        scanf("%d", &vetor[i].ano);
+
+        printf("\nInforme a categoria do livro do vetor: ");
+        fgets(vetor[i].categoria, sizeof(vetor[i].categoria), stdin);
     
-    if(tam >= cap){//Aqui está verificando de o tam(quantidade de livros) é maior que a capacidade do vetor.
-      realocarVetor(vetor, &cap);//Se o if for verdadeiro, o if chamará a função realocarVetor. Para assim poder aumentar a capacidade do vetor.
     
-      for(int i = 0; i < tam; i++){//Aqui está cadastrando os dados dos livros do vetor se foi realocado.
+        if(*tam > *cap){//Aqui está verificando de o tam(quantidade de livros) é maior que a capacidade do vetor.
+         realocarVetor(vetor, &cap);//Se o if for verdadeiro, o if chamará a função realocarVetor. Para assim poder aumentar a capacidade do vetor.
+    
+      for(int i = 0; i < 1; i++){//Aqui está cadastrando os dados dos livros do vetor se foi realocado.
           printf("\nInforme o id do livro do vetor: ");
           scanf("%d", &vetor[i].id);
 
           printf("\nInforme o titulo do livro do vetor: ");
-          fgets(vetor[i].id, sizeof(vetor[i].id), stdin);
+          fgets(vetor[i].titulo, sizeof(vetor[i].titulo), stdin);
 
           printf("\nInforme o autor do livros do vetor: ");
           fgets(vetor[i].autor, sizeof(vetor[i].autor), stdin);
@@ -62,14 +84,16 @@ void cadastrarLivro(struct livro vetor[], int *tam, int cap){//Aqui é a funçã
 
           printf("\nInforme a categoria do livro do vetor: ");
           fgets(vetor[i].categoria, sizeof(vetor[i].categoria), stdin);
-      }
-    } else if(tam < cap && tam != 0){//Aqui está verificando se o tamanho do vetor é menor que a capacidade e diferente de 0. 
+      
+        ((*cap)++);//Aqui está aumentando a capacidade de cadastrar livros no vetor.
+        }
+    } else if(tam <= cap && tam != 0){//Aqui está verificando se o tamanho do vetor é menor que a capacidade e diferente de 0. 
       for(int i = 0; i < tam; i++){//Aqui está cadastrando os dados dos livros do vetor.
           printf("\nInforme o id do livro do vetor: ");
           scanf("%d", &vetor[i].id);
 
           printf("\nInforme o titulo do livro do vetor: ");
-          fgets(vetor[i].id, sizeof(vetor[i].id), stdin);
+          fgets(vetor[i].titulo, sizeof(vetor[i].titulo), stdin);
 
           printf("\nInforme o autor do livros do vetor: ");
           fgets(vetor[i].autor, sizeof(vetor[i].autor), stdin);
@@ -82,6 +106,7 @@ void cadastrarLivro(struct livro vetor[], int *tam, int cap){//Aqui é a funçã
       }   
     } else {
         return;//Se não for nenhuma dessa opções, encerra o programa.
+    }
     }
 
     for(int i = 0; i < tam; i++){
@@ -100,14 +125,12 @@ void listarLivros(struct livro vetor[], int tam){
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
-    int t = 0, a = 0;
+    int listar = 0
 
-    for(int i = 0; i < 1; i++){
-    printf("\nDeseja listar os livros por titulo: 1 ou por ano: 2? ");
-    scanf("%d %d", &t || &a);
-    }
+    printf("\nDeseja listar os livros por ano: 1 ou por titulo: 2?: ");
+    scanf("%d", &listar);
   
-    if(a){//Aqui está verificando se vai listar por ano de publicação.
+    if(listar == 1){//Aqui está verificando se vai listar por ano de publicação.
        printf("\nListe os livros pelo ano: ");
         for(int i = 0; i < tam; i++){
 
@@ -115,7 +138,7 @@ void listarLivros(struct livro vetor[], int tam){
            printf("\nlivro: %d %99s %99s %d %49s", vetor[i].id, vetor[i].titulo, vetor[i].autor, vetor[i].ano, vetor[i].categoria);
         }
     }
-} else if(t){//Aqui está verificando se vai listar os livros pelo título.
+} else if(listar == 2){//Aqui está verificando se vai listar os livros pelo título.
     printf("\nListe os livros pelo titulo: ");
      for(int i = 0; i < tam; i++){
 
@@ -125,7 +148,7 @@ void listarLivros(struct livro vetor[], int tam){
      }
 } else {
     return;
-}
+} 
 }
 
 void buscarLivros(struct livro vetor[], int tam){
@@ -134,12 +157,12 @@ void buscarLivros(struct livro vetor[], int tam){
         return;//Se o if for veradeiro, encerra o programa.
     }
 
-    int ti = 0, au = 0, ca = 0;
+    int buscar = 0;
 
     printf("\nA busca é pelo titulo: 1, pelo autor: 2 ou pela categoria: 3 ");
-    scanf("%d %d %d", &ti || &au || &ca);
+    scanf("%d", &buscar);
 
-   if(ti){
+   if(buscar == 1){
       printf("\nA busca sera pelo titulo: ");
 
       for(int i = 0; i < tam; i++){
@@ -147,7 +170,7 @@ void buscarLivros(struct livro vetor[], int tam){
              printf("\nLivro: %d %99s %99s %d %49s", vetor[i].id, vetor[i].titulo, vetor[i].autor, vetor[i].ano, vetor[i].categoria);
           }
       }
-   } else if(au){
+   } else if(buscar == 2){
       printf("\nA busca sera pelo autor: ");
 
       for(int i = 0; i < tam; i++){
@@ -155,7 +178,7 @@ void buscarLivros(struct livro vetor[], int tam){
              printf("\nLivro: %d %99s %99s %d %49s", vetor[i].id, vetor[i].titulo, vetor[i].autor, vetor[i].ano, vetor[i].categoria);
           }
       }
-} else if(ca){
+} else if(buscar == 3){
     printf("\nA busca sera feita pela categoria: ");
 
     for(int i = 0; i < tam; i++){
@@ -164,6 +187,8 @@ void buscarLivros(struct livro vetor[], int tam){
             printf("\nLivro: %d %99s %99s %d %49s", vetor[i].id, vetor[i].titulo, vetor[i].autor, vetor[i].ano, vetor[i].categoria);
         }
     }
+} else {
+    return;
 }
 
 }
@@ -179,13 +204,13 @@ void removerLivroID(struct livro vetor[], int *tam){
     printf("\nInforme o id que sera removido: ");
     scanf("%d", &id);
 
-    for(int i = 0; i < tam; i++){
+    for(int i = 0; i < *tam; i++){
         if(id != vetor[i].id){
           printf("\nId nao encontrado.");
           return;
         } else if(id == vetor[i].id){
             vetor[i].id == NULL;
-         tam--;
+         ((*tam)--);//Aqui está diminuindo o valor do tamanho.
         }
     }
 

@@ -4,10 +4,10 @@
 #include <stdio.h>
  
 //Instanciando a função: salvarDadosTxt(Texto).
-void salvarDadosTxt(struct livro vetor[], int *tam, int *cap){
+void salvarDadosTxt(struct livro vetor[], int tam){
 
-    if(vetor == NULL || tam == NULL || cap == NULL){
-      return;
+    if(vetor == NULL || tam == NULL){//Aqui está verificando se o vetor ou se o tam(quantidade de livros) é nulo.
+      return;//Se o if for verdadeiro, encerra o programa.
     }
 
     FILE *livros;//Declarando o arquivo livros.
@@ -16,10 +16,10 @@ void salvarDadosTxt(struct livro vetor[], int *tam, int *cap){
 
    if(livros == NULL){//Verificando se é possível editar o arquivo com o comando if.
       printf("\nErro. Nao foi possivel editar o arquivo livros txt.");
-      return;//Se não foi possível, encarra o programa.
+      return;//Se não foi possível, encerra o programa.
    }
 
-    for(int i = 0; i < 25; i++){
+    for(int i = 0; i < tam; i++){
         if(scanf("%d", &vetor[i].id)){//Leitura dos dados dos livros vetor.
            fprintf(livros, "%d", vetor[i].id);//Salvando os dados do livro no arquivo txt com o uso do fprintf.
         }
@@ -45,7 +45,11 @@ void salvarDadosTxt(struct livro vetor[], int *tam, int *cap){
 }
 
 //Instanciando a função: salvarDadosDat(binário).
-void salvarDadosDat(struct livro vetor[]){
+void salvarDadosDat(struct livro vetor[], int tam){
+
+    if(vetor == NULL || tam == NULL){
+       return;
+    }
 
     FILE *livros;//Declarando o arquivo livros.
 
@@ -62,10 +66,10 @@ void salvarDadosDat(struct livro vetor[]){
 }
 
 //Instanciando a função: lerArquivoSalvo(Txt).
-void LerArquivoSalvo(struct livro vetor[], int *tam, int *cap){
+void LerArquivoSalvoTxt(struct livro vetor[], int *tam, int *cap){
 
-   if(vetor == NULL || tam == NULL || cap == NULL){
-      return;
+   if(vetor == NULL || tam == NULL || cap == NULL){//Aqui está verificando se o vetor, ou o tam(quantidade de livros), ou a capacidade são nulos.
+      return;//Se o if for verdadeiro, encerra o programa.
    }
 
    FILE *livros;//Declarando o arquivo livros.
@@ -77,13 +81,32 @@ void LerArquivoSalvo(struct livro vetor[], int *tam, int *cap){
       return 1;//Se não foi possível, encerra o programa.
    }
 
-   for(int i = 0; i < 12; i++){
+   for(int i = 0; i < tam; i++){
        fscanf(livros, "%d", &vetor[i].id);//Lendo o arquivo salvo em txt com o uso do fscanf.
-       fscanf(livros, "%99s", &vetor[i].titulo);
-       fscanf(livros, "%99s", &vetor[i].autor);
+       fscanf(livros, "%99s", vetor[i].titulo);
+       fscanf(livros, "%99s", vetor[i].autor);
        fscanf(livros, "%d", &vetor[i].ano);
-       fscanf(livros, "%49s", &vetor[i].categoria);//Término da leitura.
+       fscanf(livros, "%49s", vetor[i].categoria);//Término da leitura.
    }
+
+   int contador = 0;
+
+   for(int i = 0; i < tam; i++){
+      
+      if(fscanf(livros, "%d", &vetor[i].id)){
+         if(sfacnf("%99s", vetor[i].titulo)){
+            if(sfcanf("%99s", vetor[i].autor)){
+               if(fscanf("%d", &vetor[i].ano)){
+                  if(fscanf("%49s", vetor[i].categoria)){
+                       contador++;//Aqui está contando quantos livros há no arquivo livros Txt.
+                  }
+               }
+            }
+         }
+      }
+   }
+
+   printf("\nQuantidade de livros: %d", contador);
 
     fclose(livros);//Fechando o arquivo.
 }
