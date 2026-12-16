@@ -18,9 +18,12 @@ int main(){
 
    free(vetor);//Aqui está sendo liberado com o uso do free o que foi usado pela alocação do vetor. Um novo espaço de memória que foi reservado e alocado um novo endereço de memória no vetor com o uso do malloc.
 
-   realocarVetor(vetor, &tam, &cap);//Aqui está chamando a função "realocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria realocar o vetor: adicioar mais um espaço de memória e aloca mais endereço de memória no vetor com o uso do realloc, que serve tanto para aumentar, quanto para diminuir o espaço de memória de um inteiro. 
+   realocarVetor(vetor, &cap);//Aqui está chamando a função "realocarVetor" com o parâmetro vetor para o menu principal obter a execução da função. O nome da função para chamar a função que está fazendo a execução do programa e o parâmetro como ligação da função para o programa permitir que a função faça a execução devidamente. Que seria realocar o vetor: adicioar mais um espaço de memória e aloca mais endereço de memória no vetor com o uso do realloc, que serve tanto para aumentar, quanto para diminuir o espaço de memória de um inteiro. 
 
    int opcao = 0;//Declarando a variável opção do tipo(int).
+   struct livro novoVetor[12];
+   int novoTam;
+   int novaCap;
 
       //Iniciando o menu.
       printf("\n--------Menu-------");
@@ -43,23 +46,23 @@ int main(){
          break;
          
          case 2:
-         listarLivros(vetor);//Função listar livros do vetor.
+         listarLivros(vetor, tam);//Função listar livros do vetor.
          break;
       
          case 3:
-         buscarLivros(vetor);//Função buscar livros do vetor.
+         buscarLivros(vetor, tam);//Função buscar livros do vetor.
          break;
 
          case 4:
-         removerLivroID(vetor, &tam, &cap);//Função remover livros do vetor.
+         removerLivroID(vetor, &tam);//Função remover livros do vetor.
          break;
      
          case 5:
-         salvarDadosTxt(vetor, &tam, &cap);//Função salvar dados dos livros do vetor em arquivo.txt.
+         salvarDadosTxt(vetor, tam);//Função salvar dados dos livros do vetor em arquivo.txt.
          break;
 
          case 6:
-         salvarDadosDat(vetor);//Função salvar dados dos livros do vetor em arquivo binário.
+         salvarDadosDat(vetor, tam);//Função salvar dados dos livros do vetor em arquivo binário.
          break;
 
          case 7:
@@ -67,7 +70,7 @@ int main(){
          break;
 
          case 8:
-         gerarRelatorios(vetor);//Função gerar relatórios do vetor.
+         gerarRelatorios(vetor, tam);//Função gerar relatórios do vetor.
          break;
 
          case 9:
