@@ -34,7 +34,7 @@ void realocarVetor(struct livro **vetor, int *cap){//Aqui é a função de realo
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
-    cap = 20;//Aqui está atualizando o valor da capacidade do vetor.
+    *cap = 20;//Aqui está atualizando o valor da capacidade do vetor.
 
 }
 
