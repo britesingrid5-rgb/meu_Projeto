@@ -30,7 +30,7 @@ void realocarVetor(struct livro **vetor, int *cap){//Aqui é a função de realo
 
     *vetor = realloc(2 * sizeof(struct livro) * sizeof(int));//Aqui está adicionando um espaço de memória e alocando no ponteiro simples que está pontando para o vetor original com o uso do realloc. Está sendo usado o realloc porque o realloc aumenta e diminui o espaço de endereço de memória de um inteiro.
 
-    if(*vetor == NULL || *cap == NULL){//Aqui está verificando se o realoc do ponteiro do vetor pelo uso do realloc falhou.
+    if(*vetor == NULL){//Aqui está verificando se o realoc do ponteiro do vetor pelo uso do realloc falhou.
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
@@ -43,11 +43,6 @@ void cadastrarLivro(struct livro vetor[], int *tam, int *cap){//Aqui é a funç�
     if(vetor == NULL || tam == NULL || cap == NULL){//Aqui está verificando se os ponteiros recebeidos pelos parâmetros são nulos.
        return;//Se o if for verdeiro, encerra o programa.
     }
-
-    *tam = 0;
-
-    printf("\nInforme o tamanho(a quantidade de livros: ");
-    scanf("%d", &tam);//Aqui está lendo o tamanho atual do vetor.
 
     for(int i = 0; i < tam; i++){//Aqui está cadastrando os livros do vetor normalmente.
         printf("\nInforme o id do livro do vetor: ");
@@ -125,7 +120,7 @@ void listarLivros(struct livro vetor[], int tam){
         return;//Se o if for verdadeiro, encerra o programa.
     }
 
-    int listar = 0
+    int listar = 0;
 
     printf("\nDeseja listar os livros por ano: 1 ou por titulo: 2?: ");
     scanf("%d", &listar);
@@ -204,7 +199,7 @@ void removerLivroID(struct livro vetor[], int *tam){
     printf("\nInforme o id que sera removido: ");
     scanf("%d", &id);
 
-    for(int i = 0; i < *tam; i++){
+    for(int i = 0; i < tam; i++){
         if(id != vetor[i].id){
           printf("\nId nao encontrado.");
           return;
